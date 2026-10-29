@@ -14,3 +14,20 @@ executable(
   'src/main.cpp',
   install: true,
 )
+
+# Report: `meson compile -C build report` -> build/report.pdf
+pandoc = find_program('pandoc', required: false)
+if pandoc.found()
+  custom_target(
+    'report',
+    input: 'report/report.md',
+    output: 'report.pdf',
+    command: [
+      pandoc, '@INPUT@',
+      '-H', files('report/header.tex'),
+      '--resource-path', meson.current_source_dir() / 'report',
+      '-o', '@OUTPUT@',
+    ],
+    depend_files: files('report/header.tex'),
+  )
+endif

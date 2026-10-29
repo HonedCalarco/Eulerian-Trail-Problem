@@ -70,3 +70,6 @@ Testing/
 # other
 .specstory/
 CLAUDE.md
+
+# Report output
+report/*.pdf
