@@ -12,6 +12,10 @@ project(
 executable(
   'eulerian-trail',
   'src/main.cpp',
+  'src/graph.cpp',
+  'src/generator.cpp',
+  'src/fleury.cpp',
+  'src/hierholzer.cpp',
   install: true,
 )
 
