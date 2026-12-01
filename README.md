@@ -36,19 +36,3 @@ Both algorithms take the same `Graph` and start vertex and return the trail as a
 ```
 
 `edges` and `density` take an optional CSV path in place of the default. Each data point uses 5 random graphs, and both algorithms run on the same graphs. `edges` uses ceil(E / 1.4) candidate vertices and goes from E = 64 to 2^22, stopping Fleury at 2^16. `density` goes from 1 to 4E candidate vertices. Only the algorithm itself is timed: building the graph, finding the start vertex and checking the answer are not. Runs shorter than 50 ms are repeated and averaged. Every trail is checked with `verifyTrail()`, and the program exits with status 1 if any check fails. The settings are constants at the top of `src/main.cpp`.
-
-## Report
-
-The report source is `report/report.md` (Markdown with inline LaTeX), with LaTeX preamble additions in `report/header.tex`. Building it requires `pandoc` and a LaTeX engine (`pdflatex` by default).
-
-```sh
-meson compile -C build report   # -> build/report.pdf
-```
-
-The `report` target is only defined if Meson finds `pandoc` at setup time, and it is not built by a plain `meson compile`. To build it without Meson:
-
-```sh
-cd report && pandoc report.md -H header.tex -o report.pdf
-```
-
-The local toolchain is GCC 13 / Clang 18 with libstdc++ 13, which does not provide `<print>` (`std::print`/`std::println`). Use `<iostream>` or `<format>` instead.
